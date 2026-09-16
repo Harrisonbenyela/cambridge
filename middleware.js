@@ -9,6 +9,8 @@ const JWT_SECRET = new TextEncoder().encode(
 // Public API paths/methods that never require auth, even under a protected prefix.
 const PUBLIC_EXCEPTIONS = [
   { path: "/api/inquiries", method: "POST" }, // parents submitting a message
+  { path: "/api/auth/login", method: "POST" }, // admin login (no session yet)
+  { path: "/api/auth/logout", method: "POST" }, // logout is safe without a session
 ];
 
 // API path prefixes where EVERY method requires an admin session
