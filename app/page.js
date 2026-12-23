@@ -1,29 +1,55 @@
-import { dbConnect } from "@/lib/mongodb";
-import SiteContent from "@/lib/models/SiteContent";
-import GalleryItem from "@/lib/models/GalleryItem";
-import Event from "@/lib/models/Event";
+import { sql } from "@/lib/db";
 import HomeContent from "@/components/HomeContent";
 
 export const revalidate = 0; // always fetch fresh content edited from the admin panel
 
 async function getData() {
-  await dbConnect();
-  const [content, slides, contactDoc, admissionEvents] = await Promise.all([
-    SiteContent.findOne({ key: "home" }).lean(),
-    GalleryItem.find({ showOnHomeSlideshow: true }).sort({ order: 1 }).lean(),
-    SiteContent.findOne({ key: "contact" }).lean(),
-    Event.find({ category: "admissions", date: { $gte: new Date("2026-01-01") } })
-      .sort({ date: 1 })
-      .limit(3)
-      .lean(),
+  const [contentRows, slides, contactRows, admissionEvents] = await Promise.all([
+    sql`SELECT en, fr FROM site_content WHERE key = 'home' LIMIT 1`,
+    sql`
+      SELECT
+        id,
+        id AS "_id",
+        type,
+        url,
+        thumbnail_url AS "thumbnailUrl",
+        category,
+        caption_en,
+        caption_fr,
+        show_on_home_slideshow AS "showOnHomeSlideshow",
+        sort_order AS "order"
+      FROM gallery_items
+      WHERE show_on_home_slideshow = true
+      ORDER BY sort_order ASC, created_at DESC
+    `,
+    sql`SELECT en FROM site_content WHERE key = 'contact' LIMIT 1`,
+    sql`
+      SELECT
+        id,
+        id AS "_id",
+        title_en,
+        title_fr,
+        description_en,
+        description_fr,
+        date,
+        end_date AS "endDate",
+        category,
+        pinned
+      FROM events
+      WHERE category = 'admissions' AND date >= '2026-01-01'
+      ORDER BY date ASC
+      LIMIT 3
+    `,
   ]);
+
+  const content = contentRows[0];
 
   return {
     content: content
-      ? { en: content.en, fr: content.fr }
+      ? { en: content.en || {}, fr: content.fr || {} }
       : { en: {}, fr: {} },
     slides: JSON.parse(JSON.stringify(slides)),
-    contact: contactDoc?.en || null,
+    contact: contactRows[0]?.en || null,
     admissionEvents: JSON.parse(JSON.stringify(admissionEvents)),
   };
 }

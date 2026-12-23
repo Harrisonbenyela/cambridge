@@ -1,21 +1,22 @@
 import Link from "next/link";
-import { dbConnect } from "@/lib/mongodb";
-import StaffMember from "@/lib/models/StaffMember";
-import GalleryItem from "@/lib/models/GalleryItem";
-import Inquiry from "@/lib/models/Inquiry";
-import Event from "@/lib/models/Event";
+import { sql } from "@/lib/db";
 
 export const revalidate = 0;
 
 async function getStats() {
-  await dbConnect();
-  const [staffCount, galleryCount, newInquiries, eventCount] = await Promise.all([
-    StaffMember.countDocuments(),
-    GalleryItem.countDocuments(),
-    Inquiry.countDocuments({ status: "new" }),
-    Event.countDocuments(),
+  const [staffRows, galleryRows, inquiryRows, eventRows] = await Promise.all([
+    sql`SELECT COUNT(*)::int AS count FROM staff_members`,
+    sql`SELECT COUNT(*)::int AS count FROM gallery_items`,
+    sql`SELECT COUNT(*)::int AS count FROM inquiries WHERE status = 'new'`,
+    sql`SELECT COUNT(*)::int AS count FROM events`,
   ]);
-  return { staffCount, galleryCount, newInquiries, eventCount };
+
+  return {
+    staffCount: staffRows[0]?.count ?? 0,
+    galleryCount: galleryRows[0]?.count ?? 0,
+    newInquiries: inquiryRows[0]?.count ?? 0,
+    eventCount: eventRows[0]?.count ?? 0,
+  };
 }
 
 export default async function DashboardOverviewPage() {

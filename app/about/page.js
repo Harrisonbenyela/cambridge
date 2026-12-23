@@ -1,20 +1,20 @@
-import { dbConnect } from "@/lib/mongodb";
-import SiteContent from "@/lib/models/SiteContent";
-import StaffMember from "@/lib/models/StaffMember";
+import { sql } from "@/lib/db";
 import AboutContent from "@/components/AboutContent";
 
 export const revalidate = 0;
 
 export default async function AboutPage() {
-  await dbConnect();
-  const [content, staffCount] = await Promise.all([
-    SiteContent.findOne({ key: "about" }).lean(),
-    StaffMember.countDocuments(),
+  const [contentRows, staffCountRows] = await Promise.all([
+    sql`SELECT en, fr FROM site_content WHERE key = 'about' LIMIT 1`,
+    sql`SELECT COUNT(*)::int AS count FROM staff_members`,
   ]);
+
+  const content = contentRows[0];
+  const staffCount = staffCountRows[0]?.count ?? 0;
 
   return (
     <AboutContent
-      content={content ? { en: content.en, fr: content.fr } : { en: {}, fr: {} }}
+      content={content ? { en: content.en || {}, fr: content.fr || {} } : { en: {}, fr: {} }}
       staffCount={staffCount}
     />
   );

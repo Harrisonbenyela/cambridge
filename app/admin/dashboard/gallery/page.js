@@ -1,4 +1,5 @@
-"use client";
+
+ "use client";
 
 import { useEffect, useState } from "react";
 import MediaUploader from "@/components/admin/MediaUploader";
@@ -22,9 +23,10 @@ export default function GalleryDashboardPage() {
     fetch("/api/gallery")
       .then((r) => r.json())
       .then((data) => {
-        setItems(data);
+        setItems(Array.isArray(data) ? data : []);
         setLoading(false);
-      });
+      })
+      .catch(() => setLoading(false));
   }
 
   useEffect(load, []);
@@ -44,7 +46,8 @@ export default function GalleryDashboardPage() {
   }
 
   async function toggleSlideshow(item) {
-    await fetch(`/api/gallery/${item._id}`, {
+    const id = item.id ?? item._id;
+    await fetch(`/api/gallery/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ showOnHomeSlideshow: !item.showOnHomeSlideshow }),
@@ -53,7 +56,8 @@ export default function GalleryDashboardPage() {
   }
 
   async function updateCategory(item, category) {
-    await fetch(`/api/gallery/${item._id}`, {
+    const id = item.id ?? item._id;
+    await fetch(`/api/gallery/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ category }),
@@ -62,7 +66,8 @@ export default function GalleryDashboardPage() {
   }
 
   async function updateCaption(item, caption_en) {
-    await fetch(`/api/gallery/${item._id}`, {
+    const id = item.id ?? item._id;
+    await fetch(`/api/gallery/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ caption_en }),
@@ -109,49 +114,52 @@ export default function GalleryDashboardPage() {
         <p className="text-sm text-navy/60">Loading...</p>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {items.map((item) => (
-            <div key={item._id} className="bg-white border border-navy/10 rounded-xl overflow-hidden">
-              <div className="aspect-video bg-navy/5">
-                {item.type === "video" ? (
-                  <video src={item.url} className="w-full h-full object-cover" muted />
-                ) : (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={item.url} alt="" className="w-full h-full object-cover" />
-                )}
-              </div>
-              <div className="p-3 space-y-2">
-                <select
-                  value={item.category}
-                  onChange={(e) => updateCategory(item, e.target.value)}
-                  className="w-full border border-navy/20 rounded-lg px-2 py-1 text-xs"
-                >
-                  {CATEGORIES.map((c) => (
-                    <option key={c.value} value={c.value}>{c.label}</option>
-                  ))}
-                </select>
-                <input
-                  defaultValue={item.caption_en}
-                  placeholder="Caption (optional)"
-                  onBlur={(e) => updateCaption(item, e.target.value)}
-                  className="w-full border border-navy/20 rounded-lg px-2 py-1 text-xs"
-                />
-                <label className="flex items-center gap-2 text-xs text-navy/70">
+          {items.map((item) => {
+            const id = item.id ?? item._id;
+            return (
+              <div key={id} className="bg-white border border-navy/10 rounded-xl overflow-hidden">
+                <div className="aspect-video bg-navy/5">
+                  {item.type === "video" ? (
+                    <video src={item.url} className="w-full h-full object-cover" muted preload="metadata" />
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={item.url} alt="" loading="lazy" className="w-full h-full object-cover" />
+                  )}
+                </div>
+                <div className="p-3 space-y-2">
+                  <select
+                    value={item.category}
+                    onChange={(e) => updateCategory(item, e.target.value)}
+                    className="w-full border border-navy/20 rounded-lg px-2 py-1 text-xs"
+                  >
+                    {CATEGORIES.map((c) => (
+                      <option key={c.value} value={c.value}>{c.label}</option>
+                    ))}
+                  </select>
                   <input
-                    type="checkbox"
-                    checked={!!item.showOnHomeSlideshow}
-                    onChange={() => toggleSlideshow(item)}
+                    defaultValue={item.caption_en}
+                    placeholder="Caption (optional)"
+                    onBlur={(e) => updateCaption(item, e.target.value)}
+                    className="w-full border border-navy/20 rounded-lg px-2 py-1 text-xs"
                   />
-                  On home slideshow
-                </label>
-                <button
-                  onClick={() => remove(item._id)}
-                  className="text-xs font-semibold text-red-600"
-                >
-                  Delete
-                </button>
+                  <label className="flex items-center gap-2 text-xs text-navy/70">
+                    <input
+                      type="checkbox"
+                      checked={!!item.showOnHomeSlideshow}
+                      onChange={() => toggleSlideshow(item)}
+                    />
+                    On home slideshow
+                  </label>
+                  <button
+                    onClick={() => remove(id)}
+                    className="text-xs font-semibold text-red-600"
+                  >
+                    Delete
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

@@ -3,8 +3,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { dbConnect } from "@/lib/mongodb";
-import SiteContent from "@/lib/models/SiteContent";
+import { sql } from "@/lib/db";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -24,10 +23,9 @@ export const metadata = {
 
 async function getContact() {
   try {
-    await dbConnect();
-    const doc = await SiteContent.findOne({ key: "contact" }).lean();
-    return doc?.en || null;
-  } catch (e) {
+    const rows = await sql`SELECT en FROM site_content WHERE key = 'contact' LIMIT 1`;
+    return rows[0]?.en || null;
+  } catch {
     return null;
   }
 }

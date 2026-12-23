@@ -1,20 +1,34 @@
-import { dbConnect } from "@/lib/mongodb";
-import SiteContent from "@/lib/models/SiteContent";
-import Event from "@/lib/models/Event";
+import { sql } from "@/lib/db";
 import AcademicsContent from "@/components/AcademicsContent";
 
 export const revalidate = 0;
 
 export default async function AcademicsPage() {
-  await dbConnect();
-  const [content, calendarEvents] = await Promise.all([
-    SiteContent.findOne({ key: "academics" }).lean(),
-    Event.find({ category: "academic_calendar" }).sort({ date: 1 }).lean(),
+  const [contentRows, calendarEvents] = await Promise.all([
+    sql`SELECT en, fr FROM site_content WHERE key = 'academics' LIMIT 1`,
+    sql`
+      SELECT
+        id,
+        id AS "_id",
+        title_en,
+        title_fr,
+        description_en,
+        description_fr,
+        date,
+        end_date AS "endDate",
+        category,
+        pinned
+      FROM events
+      WHERE category = 'academic_calendar'
+      ORDER BY date ASC
+    `,
   ]);
+
+  const content = contentRows[0];
 
   return (
     <AcademicsContent
-      content={content ? { en: content.en, fr: content.fr } : { en: {}, fr: {} }}
+      content={content ? { en: content.en || {}, fr: content.fr || {} } : { en: {}, fr: {} }}
       calendarEvents={JSON.parse(JSON.stringify(calendarEvents))}
     />
   );

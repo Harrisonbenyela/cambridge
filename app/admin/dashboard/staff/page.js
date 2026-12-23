@@ -32,15 +32,16 @@ export default function StaffDashboardPage() {
     fetch("/api/staff")
       .then((r) => r.json())
       .then((data) => {
-        setStaff(data);
+        setStaff(Array.isArray(data) ? data : []);
         setLoading(false);
-      });
+      })
+      .catch(() => setLoading(false));
   }
 
   useEffect(load, []);
 
   function startEdit(member) {
-    setEditingId(member._id);
+    setEditingId(member.id ?? member._id);
     setForm({ ...EMPTY, ...member });
   }
 
@@ -162,36 +163,39 @@ export default function StaffDashboardPage() {
         <p className="text-sm text-navy/60">Loading...</p>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {staff.map((m) => (
-            <div key={m._id} className="bg-white border border-navy/10 rounded-xl p-4">
-              <div className="flex items-center gap-3">
-                {m.photoUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={m.photoUrl} alt={m.name} className="w-12 h-12 rounded-full object-cover" />
-                ) : (
-                  <div className="w-12 h-12 rounded-full bg-navy/10" />
-                )}
-                <div>
-                  <div className="font-medium text-navy text-sm">{m.name}</div>
-                  <div className="text-xs text-navy/50">{m.role_en}</div>
+          {staff.map((m) => {
+            const id = m.id ?? m._id;
+            return (
+              <div key={id} className="bg-white border border-navy/10 rounded-xl p-4">
+                <div className="flex items-center gap-3">
+                  {m.photoUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={m.photoUrl} alt={m.name} loading="lazy" className="w-12 h-12 rounded-full object-cover" />
+                  ) : (
+                    <div className="w-12 h-12 rounded-full bg-navy/10" />
+                  )}
+                  <div>
+                    <div className="font-medium text-navy text-sm">{m.name}</div>
+                    <div className="text-xs text-navy/50">{m.role_en}</div>
+                  </div>
+                </div>
+                <div className="flex gap-3 mt-3">
+                  <button
+                    onClick={() => startEdit(m)}
+                    className="text-xs font-semibold text-forest"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    onClick={() => handleDelete(id)}
+                    className="text-xs font-semibold text-red-600"
+                  >
+                    Delete
+                  </button>
                 </div>
               </div>
-              <div className="flex gap-3 mt-3">
-                <button
-                  onClick={() => startEdit(m)}
-                  className="text-xs font-semibold text-forest"
-                >
-                  Edit
-                </button>
-                <button
-                  onClick={() => handleDelete(m._id)}
-                  className="text-xs font-semibold text-red-600"
-                >
-                  Delete
-                </button>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

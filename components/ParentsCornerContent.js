@@ -95,7 +95,7 @@ function InquiryForm() {
         disabled={status === "sending"}
         className="bg-leaf hover:bg-leaf-dark text-navy font-semibold px-5 py-2.5 rounded-full transition-colors disabled:opacity-60"
       >
-        {status === "sending" ? t.common.loading : t.parents.submit}
+        {status === "sending" ? t.common.loading : t.common.submit}
       </button>
 
       {status === "success" && (
