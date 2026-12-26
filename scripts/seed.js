@@ -24,13 +24,13 @@ const sql = neon(DATABASE_URL);
 const content = {
   contact: {
     en: {
-      phones: ["+237 677 859 970", "+237 672 142 723", "+237 676 573 633"],
-      emails: ["info@cambridgebilingual-iyde.cm", "ecolecambridgeafanayo@gmail.com"],
+      phones: ["+237 677 859 970", "+237 6 95 71 93 02", "+237 6 88 52 79 01"],
+      emails: ["https://www.cambridgebilingial-iynde.com"],
       address: "Nguem Afanayo I, Yaoundé, Région du Centre, Cameroon",
     },
     fr: {
-      phones: ["+237 677 859 970", "+237 672 142 723", "+237 676 573 633"],
-      emails: ["info@cambridgebilingual-iyde.cm", "ecolecambridgeafanayo@gmail.com"],
+      phones: ["+237 677 859 970", "+237 6 95 71 93 02", "+237 6 88 52 79 01"],
+      emails: ["https://www.cambridgebilingial-iynde.com" ],
       address: "Nguem Afanayo I, Yaoundé, Région du Centre, Cameroun",
     },
   },
@@ -137,11 +137,11 @@ const content = {
 };
 
 const events = [
-  { title_en: "Registration opens", title_fr: "Ouverture des inscriptions", date: "2026-06-06", category: "admissions" },
-  { title_en: "1st instalment due", title_fr: "1er versement dû", date: "2026-09-30", category: "admissions" },
-  { title_en: "2nd instalment due", title_fr: "2e versement dû", date: "2026-12-30", category: "admissions" },
-  { title_en: "Holiday classes begin", title_fr: "Début des cours de vacances", date: "2026-07-06", category: "academic_calendar" },
-  { title_en: "Holiday classes end", title_fr: "Fin des cours de vacances", date: "2026-08-07", category: "academic_calendar" },
+  { title_en: "Registration opens", title_fr: "Ouverture des inscriptions", date: "2027-06-06", category: "admissions" },
+  { title_en: "1st instalment due", title_fr: "1er versement dû", date: "2027-09-30", category: "admissions" },
+  { title_en: "2nd instalment due", title_fr: "2e versement dû", date: "2027-12-30", category: "admissions" },
+  { title_en: "Holiday classes begin", title_fr: "Début des cours de vacances", date: "2027-07-06", category: "academic_calendar" },
+  { title_en: "Holiday classes end", title_fr: "Fin des cours de vacances", date: "2027-08-07", category: "academic_calendar" },
 ];
 
 async function seed() {

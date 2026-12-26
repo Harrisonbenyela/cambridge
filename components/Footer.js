@@ -7,8 +7,8 @@ export default function Footer({ contact }) {
   const { t } = useLanguage();
   const year = new Date().getFullYear();
 
-  const phones = contact?.phones || ["+237 677 859 970", "+237 672 142 723"];
-  const emails = contact?.emails || ["info@cambridgebilingual-iyde.cm"];
+  const phones = contact?.phones || ["+237 677 859 970", "+237 6 95 71 93 02"];
+  const emails = contact?.emails || ["https://www.cambridgebilingial-iynde.com"];
   const address = contact?.address || "Nguem Afanayo I, Yaoundé, Cameroon";
 
   return (

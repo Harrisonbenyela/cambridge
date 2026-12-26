@@ -36,7 +36,7 @@ async function getData() {
         category,
         pinned
       FROM events
-      WHERE category = 'admissions' AND date >= '2026-01-01'
+      WHERE category = 'admissions' AND date >= '2027-01-01'
       ORDER BY date ASC
       LIMIT 3
     `,
