@@ -70,7 +70,7 @@ export default function AdmissionsContent({ content, admissionEvents }) {
     <div className="mx-auto max-w-5xl px-4 py-14">
       <p className="text-gold font-semibold uppercase tracking-wide text-sm">{t.nav.admissions}</p>
       <h1 className="font-display text-3xl sm:text-4xl font-semibold mt-2 text-navy">
-        {isFr ? "Admissions 2026/2027" : "Admissions for 2026/2027"}
+        {isFr ? "Admissions 2027/2028" : "Admissions for 2027/2028"}
       </h1>
       <p className="mt-4 text-navy/80 max-w-3xl">
         {a.intro ||

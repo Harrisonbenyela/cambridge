@@ -18,7 +18,7 @@ const inter = Inter({
 export const metadata = {
   title: "Cambridge Bilingual Nursery and Primary School | Nguem Afanayo I, Yaoundé",
   description:
-    "Quality bilingual (English/French) nursery and primary education in Nguem Afanayo I, Yaoundé. Admissions open for 2026/2027.",
+    "Quality bilingual (English/French) nursery and primary education in Nguem Afanayo I, Yaoundé. Admissions open for 2027/2028.",
 };
 
 async function getContact() {

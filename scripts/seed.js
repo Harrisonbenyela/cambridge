@@ -109,7 +109,7 @@ const content = {
   admissions: {
     en: {
       intro:
-        "Admissions are open from Day Care to Class 6 for the 2026/2027 academic year. Bring 3 new parents to register their children and get a 15% reduction on your child's school fees.",
+        "Admissions are open from Day Care to Class 6 for the 2027/2028 academic year. Bring 3 new parents to register their children and get a 15% reduction on your child's school fees.",
       feeNote:
         "Parents who pay the full fees at registration receive a 2,500 FCFA reduction.",
       feeTable: [
@@ -122,7 +122,7 @@ const content = {
     },
     fr: {
       intro:
-        "Les inscriptions sont ouvertes de la garderie au CM2 pour l'année scolaire 2026/2027. Amenez 3 nouveaux parents pour inscrire leurs enfants et bénéficiez d'une réduction de 15% sur les frais de scolarité.",
+        "Les inscriptions sont ouvertes de la garderie au CM2 pour l'année scolaire 2027/2028. Amenez 3 nouveaux parents pour inscrire leurs enfants et bénéficiez d'une réduction de 15% sur les frais de scolarité.",
       feeNote:
         "Le parent qui règle la totalité des frais à l'inscription bénéficie d'une réduction de 2 500 F CFA.",
       feeTable: [

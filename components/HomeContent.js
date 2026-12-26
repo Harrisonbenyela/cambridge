@@ -18,7 +18,7 @@ export default function HomeContent({ content, slides, contact, admissionEvents 
           <div className="mx-auto max-w-7xl px-4 pb-10 sm:pb-0 w-full">
             <div className="max-w-2xl text-cream">
               <span className="inline-block bg-gold text-navy text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full mb-4">
-                {t.home.admissionsOpen} 2026/2027
+                {t.home.admissionsOpen} 2027/2028
               </span>
               <h1 className="font-display text-3xl sm:text-5xl font-semibold leading-tight drop-shadow">
                 Cambridge Bilingual Nursery and Primary School
